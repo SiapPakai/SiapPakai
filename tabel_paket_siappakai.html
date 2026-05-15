@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SiapPakai — Perbandingan Paket Retainer</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #F8F7F4;
+    color: #1A1A1A;
+    padding: 40px 32px;
+    min-width: 900px;
+  }
+
+  .header {
+    margin-bottom: 32px;
+  }
+
+  .brand {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 8px;
+  }
+
+  .title {
+    font-size: 22px;
+    font-weight: 600;
+    color: #1A1A1A;
+    margin-bottom: 4px;
+  }
+
+  .subtitle {
+    font-size: 13px;
+    color: #888;
+  }
+
+  /* Tier cards */
+  .tier-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .tier-card {
+    border-radius: 12px;
+    padding: 18px 20px;
+    border: 1.5px solid #E5E3DD;
+    background: #fff;
+  }
+
+  .tier-card.featured-b {
+    border-color: #D97706;
+    background: #FFFBEB;
+  }
+
+  .tier-card.featured-c {
+    border-color: #1D4ED8;
+    background: #EFF6FF;
+  }
+
+  .tier-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 4px;
+  }
+
+  .tier-card.featured-b .tier-label { color: #B45309; }
+  .tier-card.featured-c .tier-label { color: #1E40AF; }
+
+  .tier-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1A1A1A;
+    margin-bottom: 6px;
+  }
+
+  .tier-card.featured-b .tier-name { color: #92400E; }
+  .tier-card.featured-c .tier-name { color: #1E3A8A; }
+
+  .tier-price {
+    font-size: 24px;
+    font-weight: 600;
+    color: #1A1A1A;
+    margin-bottom: 2px;
+  }
+
+  .tier-card.featured-b .tier-price { color: #D97706; }
+  .tier-card.featured-c .tier-price { color: #1D4ED8; }
+
+  .tier-meta {
+    font-size: 11px;
+    color: #888;
+    margin-bottom: 8px;
+  }
+
+  .tier-desc {
+    font-size: 12px;
+    color: #666;
+    line-height: 1.5;
+  }
+
+  .tier-card.featured-b .tier-desc { color: #92400E; }
+  .tier-card.featured-c .tier-desc { color: #1E40AF; }
+
+  /* Table */
+  .table-wrap {
+    background: #fff;
+    border-radius: 12px;
+    border: 1.5px solid #E5E3DD;
+    overflow: hidden;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  col.feat-col { width: 30%; }
+  col.data-col { width: 23.3%; }
+
+  thead tr {
+    border-bottom: 1.5px solid #E5E3DD;
+  }
+
+  th {
+    padding: 14px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    vertical-align: bottom;
+  }
+
+  th.th-feat {
+    color: #888;
+    background: #F8F7F4;
+  }
+
+  th.th-a {
+    background: #F8F7F4;
+    color: #1A1A1A;
+    border-left: 1.5px solid #E5E3DD;
+  }
+
+  th.th-b {
+    background: #FFFBEB;
+    color: #92400E;
+    border-left: 1.5px solid #D97706;
+    border-top: 3px solid #D97706;
+  }
+
+  th.th-c {
+    background: #EFF6FF;
+    color: #1E3A8A;
+    border-left: 1.5px solid #1D4ED8;
+    border-top: 3px solid #1D4ED8;
+  }
+
+  th .price-tag {
+    font-size: 11px;
+    font-weight: 400;
+    opacity: 0.75;
+    display: block;
+    margin-top: 2px;
+  }
+
+  tr.section-row td {
+    background: #F8F7F4;
+    padding: 8px 16px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #888;
+    border-top: 1.5px solid #E5E3DD;
+  }
+
+  td {
+    padding: 11px 16px;
+    font-size: 13px;
+    color: #1A1A1A;
+    border-bottom: 0.5px solid #F0EEE9;
+    vertical-align: top;
+  }
+
+  tr:last-child td { border-bottom: none; }
+
+  td.feat-cell {
+    font-weight: 500;
+    color: #333;
+    background: #FAFAF8;
+  }
+
+  td.col-a { background: #fff; border-left: 1px solid #F0EEE9; }
+  td.col-b { background: #FFFDF5; border-left: 1px solid #FDE68A; }
+  td.col-c { background: #F8FBFF; border-left: 1px solid #BFDBFE; }
+
+  .yes { color: #16A34A; font-size: 15px; font-weight: 600; }
+  .no  { color: #DC2626; font-size: 15px; }
+  .par { color: #D97706; font-size: 12px; font-weight: 600; }
+
+  .note {
+    font-size: 11px;
+    color: #888;
+    margin-top: 3px;
+    line-height: 1.4;
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-weight: 600;
+    margin-left: 5px;
+    vertical-align: middle;
+  }
+
+  .badge-blue  { background: #DBEAFE; color: #1E40AF; }
+  .badge-green { background: #DCFCE7; color: #166534; }
+  .badge-amber { background: #FEF3C7; color: #92400E; }
+  .badge-new   { background: #F3E8FF; color: #6B21A8; }
+
+  .roas-box {
+    background: #F8F7F4;
+    border: 1px solid #E5E3DD;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-top: 20px;
+  }
+
+  .roas-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 12px;
+  }
+
+  .roas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .roas-item {
+    background: #fff;
+    border: 1px solid #E5E3DD;
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+
+  .roas-item.b { border-color: #FDE68A; background: #FFFDF5; }
+  .roas-item.c { border-color: #BFDBFE; background: #F8FBFF; }
+
+  .roas-item-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 6px;
+  }
+
+  .roas-item.b .roas-item-title { color: #92400E; }
+  .roas-item.c .roas-item-title { color: #1E3A8A; }
+
+  .roas-item-desc {
+    font-size: 12px;
+    color: #555;
+    line-height: 1.5;
+  }
+
+  .footer-note {
+    margin-top: 16px;
+    font-size: 11px;
+    color: #888;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="brand">SiapPakai · by Midweek Creative</div>
+  <div class="title">Perbandingan Paket Retainer Bulanan</div>
+  <div class="subtitle">Shopee Marketplace Management · Updated Mei 2026</div>
+</div>
+
+<div class="tier-grid">
+  <div class="tier-card">
+    <div class="tier-label">Tier 1</div>
+    <div class="tier-name">Paket Kelola</div>
+    <div class="tier-price">Rp 1.000.000</div>
+    <div class="tier-meta">/bulan &nbsp;·&nbsp; minimum 2 bulan</div>
+    <div class="tier-desc">Untuk toko yang sudah punya sistem iklan sendiri — butuh tangan operasional yang andal.</div>
+  </div>
+  <div class="tier-card featured-b">
+    <div class="tier-label">Tier 2 — Baru</div>
+    <div class="tier-name">Paket Kelola + Iklan</div>
+    <div class="tier-price">Rp 1.200.000</div>
+    <div class="tier-meta">/bulan &nbsp;·&nbsp; minimum 2 bulan</div>
+    <div class="tier-desc">Operasional penuh + iklan dasar 3 SKU. Untuk toko yang mau mulai beriklan tanpa commit ke Growth.</div>
+  </div>
+  <div class="tier-card featured-c">
+    <div class="tier-label">Tier 3 — Unggulan</div>
+    <div class="tier-name">Paket Growth</div>
+    <div class="tier-price">Rp 1.500.000</div>
+    <div class="tier-meta">/bulan &nbsp;·&nbsp; minimum 3 bulan</div>
+    <div class="tier-desc">All-in. Iklan penuh semua SKU relevan, ROAS dioptimasi aktif, laporan PDF profesional.</div>
+  </div>
+</div>
+
+<div class="table-wrap">
+<table>
+  <colgroup>
+    <col class="feat-col">
+    <col class="data-col">
+    <col class="data-col">
+    <col class="data-col">
+  </colgroup>
+  <thead>
+    <tr>
+      <th class="th-feat">Fitur / Layanan</th>
+      <th class="th-a">Kelola<span class="price-tag">Rp 1.000.000/bln</span></th>
+      <th class="th-b">Kelola + Iklan<span class="price-tag">Rp 1.200.000/bln</span></th>
+      <th class="th-c">Growth (All-in)<span class="price-tag">Rp 1.500.000/bln</span></th>
+    </tr>
+  </thead>
+  <tbody>
+
+    <tr class="section-row"><td colspan="4">Operasional Harian</td></tr>
+
+    <tr>
+      <td class="feat-cell">Balas chat CS</td>
+      <td class="col-a"><span class="yes">✓</span><div class="note">Template + auto-reply</div></td>
+      <td class="col-b"><span class="yes">✓</span></td>
+      <td class="col-c"><span class="yes">✓</span></td>
+    </tr>
+
+    <tr>
+      <td class="feat-cell">Proses & konfirmasi pesanan</td>
+      <td class="col-a"><span class="yes">✓</span><div class="note">Konfirmasi + flag pesanan bermasalah</div></td>
+      <td class="col-b"><span class="yes">✓</span></td>
+      <td class="col-c"><span class="yes">✓</span></td>
+    </tr>
+
+    <tr>
+      <td class="feat-cell">Pantau & update stok</td>
+      <td class="col-a"><span class="yes">✓</span><div class="note">Semua SKU aktif · 2x seminggu dari spreadsheet klien · stok kritis langsung flag</div></td>
+      <td class="col-b"><span class="yes">✓</span><div class="note">Semua SKU aktif · 2x seminggu</div></td>
+      <td class="col-c"><span class="yes">✓</span><div class="note">Semua SKU aktif · 2x seminggu</div></td>
+    </tr>
+
+    <tr>
+      <td class="feat-cell">Nominasi produk event Shopee</td>
+      <td class="col-a"><span class="yes">✓</span><div class="note">Flash Sale, Shopee Pilihan, Campaign, dll</div></td>
+      <td class="col-b"><span class="yes">✓</span></td>
+      <td class="col-c"><span class="yes">✓</span></td>
+    </tr>
+
+    <tr>
+      <td class="feat-cell">Naikkan produk tiap 4 jam</td>
+      <td class="col-a"><span class="yes">✓</span></td>
+      <td class="col-b"><span class="yes">✓</span></td>
+      <td class="col-c"><span class="yes">✓</span></td>
+    </tr>
+
+    <tr>
+      <td class="feat-cell">Balas ulasan & penilaian toko</td>
+      <td class="col-a"><span class="yes">✓</span></td>
+      <td class="col-b"><span class="yes">✓</span></td>
+      <td class="col-c"><span class="yes">✓</span></td>
+    </tr>
+
+    <tr>
+      <td class="feat-cell">Upload video produk Shopee</td>
+      <td class="col-a"><span class="par">Maks 4/bulan</span><div class="note">Video disiapkan & direkam klien</div></td>
+      <td class="col-b"><span class="par">Maks 4/bulan</span><div class="note">Video disiapkan & direkam klien</div></td>
+      <td class="col-c"><span class="par">Maks 4/bulan</span><div class="note">Video disiapkan & direkam klien</div></td>
+    </tr>
+
+    <tr>
+      <td class="feat-cell">Upload SKU baru</td>
+      <td class="col-a"><span class="par">Maks 5/bulan</span><div class="note">Lebih = +Rp75.000/SKU</div></td>
+      <td class="col-b"><span class="par">Maks 5/bulan</span><div class="note">Lebih = +Rp75.000/SKU</div></td>
+      <td class="col-c"><span class="par">Maks 5/bulan</span><div class="note">Lebih = +Rp75.000/SKU</div></td>
+    </tr>
+
+    <tr class="section-row"><td colspan="4">Fitur Promosi Toko</td></tr>
+
+    <tr>
+      <td class="feat-cell">Chat broadcast terjadwal</td>
+      <td class="col-a"><span class="yes">✓</span></td>
+      <td class="col-b"><span class="yes">✓</span></td>
+      <td class="col-c"><span class="yes">✓</span></td>
+    </tr>
+
+    <tr>
+      <td class="feat-cell">Setup voucher & promo diskon</td>
+      <td class="col-a"><span class="yes">✓</span><div class="note">Nominal ditentukan klien, kami eksekusi</div></td>
+      <td class="col-b"><span class="yes">✓</span><div class="note">Nominal ditentukan klien</div></td>
+      <td class="col-c"><span class="yes">✓</span><div class="note">Nominal ditentukan klien</div></td>
+    </tr>
+
+    <tr>
+      <td class="feat-cell">Setup flash sale</td>
+      <td class="col-a"><span class="yes">✓</span><div class="note">Nominal ditentukan klien</div></td>
+      <td class="col-b"><span class="yes">✓</span></td>
+      <td class="col-c"><span class="yes">✓</span></td>
+    </tr>
+
+    <tr>
+      <td class="feat-cell">Setup affiliate marketing</td>
+      <td class="col-a"><span class="yes">✓</span></td>
+      <td class="col-b"><span class="yes">✓</span></td>
+      <td class="col-c"><span class="yes">✓</span></td>
+    </tr>
+
+    <tr class="section-row"><td colspan="4">Manajemen Iklan Shopee</td></tr>
+
+    <tr>
+      <td class="feat-cell">Setup & kelola iklan GMV Max</td>
+      <td class="col-a"><span class="no">✗</span></td>
+      <td class="col-b"><span class="yes">✓</span><span class="badge badge-amber">3 SKU pilihan</span><div class="note">SKU dipilih bersama berdasarkan margin</div></td>
+      <td class="col-c"><span class="yes">✓</span><span class="badge badge-blue">Semua SKU relevan</span></td>
+    </tr>
+
+    <tr>
+      <td class="feat-cell">Monitoring ROAS</td>
+      <td class="col-a"><span class="no">✗</span></td>
+      <td class="col-b"><span class="par">Log dasar mingguan</span><div class="note">Catat & pantau · tidak ada perubahan budget · flag ke Nita jika drop</div></td>
+      <td class="col-c"><span class="yes">✓</span><span class="badge badge-blue">Aktif</span><div class="note">Target ROAS per SKU · optimasi aktif · scaling jika ROAS stabil</div></td>
+    </tr>
+
+    <tr>
+      <td class="feat-cell">Optimasi & scaling budget iklan</td>
+      <td class="col-a"><span class="no">✗</span></td>
+      <td class="col-b"><span class="no">✗</span><div class="note">Budget tidak diubah tanpa persetujuan</div></td>
+      <td class="col-c"><span class="yes">✓</span><div class="note">Naik 20–30% jika ROAS stabil 7+ hari</div></td>
+    </tr>
+
+    <tr>
+      <td class="feat-cell">Riset pasar & kompetitor</td>
+      <td class="col-a"><span class="no">✗</span></td>
+      <td class="col-b"><span class="par">Terbatas</span><div class="note">Hanya untuk 3 SKU yang diiklankan</div></td>
+      <td class="col-c"><span class="yes">✓</span><div class="note">Semua SKU aktif · dilakukan bulanan</div></td>
+    </tr>
+
+    <tr>
+      <td class="feat-cell">SEO maintenance bulanan</td>
+      <td class="col-a"><span class="no">✗</span></td>
+      <td class="col-b"><span class="no">✗</span></td>
+      <td class="col-c"><span class="yes">✓</span><div class="note">Update judul & deskripsi SKU yang rankingnya turun</div></td>
+    </tr>
+
+    <tr class="section-row"><td colspan="4">Laporan & Sistem Kerja</td></tr>
+
+    <tr>
+      <td class="feat-cell">Laporan bulanan</td>
+      <td class="col-a"><span class="par">WA template</span><div class="note">7 metrik kunci: pesanan, revenue, CS rate, stok, event, SKU baru, highlight</div></td>
+      <td class="col-b"><span class="par">WA template</span><div class="note">7 metrik + data iklan dasar (ROAS, pesanan dari iklan)</div></td>
+      <td class="col-c"><span class="yes">✓</span><span class="badge badge-green">PDF profesional</span><div class="note">14 slide · Executive summary · Before vs After · Key insight</div></td>
+    </tr>
+
+    <tr>
+      <td class="feat-cell">Protokol komunikasi klien</td>
+      <td class="col-a"><span class="yes">✓</span><div class="note">Nomor admin · jam kerja 09–17 · eskalasi terstruktur</div></td>
+      <td class="col-b"><span class="yes">✓</span></td>
+      <td class="col-c"><span class="yes">✓</span></td>
+    </tr>
+
+    <tr>
+      <td class="feat-cell">Minimum kontrak</td>
+      <td class="col-a" style="font-weight: 600; color: #333;">2 bulan</td>
+      <td class="col-b" style="font-weight: 600; color: #D97706;">2 bulan</td>
+      <td class="col-c" style="font-weight: 600; color: #1D4ED8;">3 bulan</td>
+    </tr>
+
+    <tr>
+      <td class="feat-cell">Upgrade path</td>
+      <td class="col-a"><span class="yes">✓</span><div class="note">→ Kelola+Iklan atau Growth di bulan ke-1.5</div></td>
+      <td class="col-b"><span class="yes">✓</span><div class="note">→ Growth di bulan ke-1.5</div></td>
+      <td class="col-c"><span class="yes">✓</span><div class="note">Perpanjangan + pitch Content Add-on di bulan ke-2</div></td>
+    </tr>
+
+  </tbody>
+</table>
+</div>
+
+<div class="roas-box">
+  <div class="roas-title">Perbedaan monitoring ROAS per tier</div>
+  <div class="roas-grid">
+    <div class="roas-item">
+      <div class="roas-item-title">Kelola — Tidak ada</div>
+      <div class="roas-item-desc">Tidak ada iklan yang dikelola. Klien urus iklannya sendiri. Tim hanya fokus ke operasional toko.</div>
+    </div>
+    <div class="roas-item b">
+      <div class="roas-item-title">Kelola + Iklan — Log dasar</div>
+      <div class="roas-item-desc">Wibi catat ROAS mingguan di tracker. Tidak ada perubahan budget atau setting iklan. Kalau ROAS drop signifikan, flag ke Nita untuk keputusan. Wibi = pengamat.</div>
+    </div>
+    <div class="roas-item c">
+      <div class="roas-item-title">Growth — Aktif & penuh</div>
+      <div class="roas-item-desc">Target ROAS dihitung per SKU dari HPP. Wibi pantau harian, bisa matikan SKU underperform, scaling budget 20–30% jika ROAS stabil 7+ hari. Wibi = pengelola aktif.</div>
+    </div>
+  </div>
+</div>
+
+<div class="footer-note">SiapPakai · by Midweek Creative · hi.midweek@gmail.com · Budget iklan bukan bagian dari biaya jasa — dibayar langsung oleh klien ke platform.</div>
+
+</body>
+</html>
